@@ -1,0 +1,11 @@
+<?php
+session_start();
+if(isset($_SESSION['LAST'])){
+    if(time()-$_SESSION['LAST']>1800){
+        session_destroy();
+        header('Location:/auth/login.php');
+        exit;
+    }
+}
+$_SESSION['LAST']=time();
+?>
